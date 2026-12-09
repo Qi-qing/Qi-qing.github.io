@@ -419,7 +419,7 @@ svg { display: block; }
 
 /* ---------- 联系 ---------- */
 .contact-card {
-  position: relative; overflow: hidden; text-align: center; padding: 80px 30px;
+  position: relative; overflow: hidden; text-align: center; padding: 56px 30px;
   background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
 }
 .contact-glow {
@@ -428,7 +428,6 @@ svg { display: block; }
   pointer-events: none;
 }
 .contact-card > * { position: relative; z-index: 1; }
-.contact-title { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -1px; margin-bottom: 14px; }
 .contact-desc { color: var(--text-muted); max-width: 540px; margin: 0 auto 32px; }
 .contact-links { margin-top: 30px; display: flex; justify-content: center; gap: 14px; font-size: 0.85rem; color: var(--text-muted); }
 .contact-links a:hover { color: var(--accent-1); }
@@ -663,7 +662,7 @@ html.theme-switching::view-transition-new(root) { animation-name: vtReveal; }
   .floating-chip { font-size: 0.72rem; padding: 8px 12px; }
   .chip-2 { left: -8px; } .chip-1 { right: -4px; }
   .footer-inner { flex-direction: column; text-align: center; }
-  .contact-card { padding: 60px 20px; }
+  .contact-card { padding: 44px 20px; }
   .now-viewing { left: 18px; bottom: 20px; }
   .back-to-top { right: 18px; bottom: 20px; }
   .guide-card { bottom: 16px; padding: 16px; }
