@@ -452,7 +452,7 @@ svg { display: block; }
 @media (hover: hover) and (pointer: fine) {
   /* 热点落在贴图左上顶点，和常规鼠标一致（不再贴在右边缘） */
   body { cursor: url('assets/cursor-default.svg') 5 5, auto; }
-  a, button, [role="button"], .rail-dot { cursor: url('assets/cursor-hover.svg') 6 6, pointer; }
+  a, button, [role="button"], .rail-dot { cursor: url('assets/cursor-hover.svg') 5 5, pointer; }
 }
 
 /* ---------- 页面边缘淡蓝荧光呼吸外框 ---------- */
