@@ -10,10 +10,10 @@
 | Time | Section | What to do on screen |
 |---|---|---|
 | 0:00–0:20 | Opening | Stay on the hero section |
-| 0:20–0:35 | About me | Point to the "about-me.js" card |
-| 0:35–1:35 | UrMap | Scroll to Projects, point at the route diagram |
-| 1:35–2:10 | Lingmo | Point at the ink-wash image |
-| 2:10–2:45 | Keyboard Dash | Point at the three-lane diagram |
+| 0:20–0:50 | About me — looking & feeling | Point to the site, then the "about-me.js" card |
+| 0:50–1:40 | UrMap | Scroll to Projects, point at the route diagram |
+| 1:40–2:15 | Lingmo | Point at the ink-wash image |
+| 2:15–2:45 | Keyboard Dash | Point at the three-lane diagram |
 | 2:45–3:40 | The website itself | Live demo: language toggle, theme, rail |
 | 3:40–4:00 | Closing | Scroll to Contact |
 
@@ -25,13 +25,13 @@
 
 Good morning, everyone. // I'm Ziao Xiang, a freshman at the School of Artificial Intelligence at CUHK-Shenzhen. I'm passionate about AI and web development. // This is my personal website — I designed and built it myself. Today I'll show you three projects from this year, and then the site itself.
 
-## 0:20–0:35 — About me
+## 0:20–0:50 — About me: looking and feeling
 
-`[Point briefly to the code card on the right.]`
+`[Point to the site around you, then briefly to the code card on the right.]`
 
-I love turning ideas into real products, and I care about design as much as code. // Good design isn't just about looking good — it should feel natural to use.
+I love turning ideas into real products, and I think about design in two layers: looking and feeling. // Looking is the first impression — layout, color, motion. // Feeling is what happens after: whether every click and transition feels smooth and natural. // I'm happy to spend extra time on feeling — those small details people don't notice until they're missing. // That's what I want to keep improving.
 
-## 0:35–1:35 — Project 1: UrMap of CUHK-SZ
+## 0:50–1:40 — Project 1: UrMap of CUHK-SZ
 
 `[Scroll to Projects. Point at the route diagram — dashed line vs. solid line.]`
 
@@ -43,7 +43,7 @@ So we encoded scenery, comfort, and companionship into the objective function. /
 
 So there's no single best route — only a set where improving one objective means hurting another. // We cross-checked the results with MILP and dynamic programming. // It all runs in the browser — no backend, on GitHub Pages.
 
-## 1:35–2:10 — Project 2: Lingmo
+## 1:40–2:15 — Project 2: Lingmo
 
 `[Point at the ink-wash image.]`
 
@@ -51,7 +51,7 @@ Lingmo is a Chinese rhythm game. It started with a question: what would a rhythm
 
 The twist is the scoring: the depth of the ink becomes your feedback. // We replaced the usual score bar with ink, so scoring becomes part of the artwork. // Plain HTML, CSS, and JavaScript.
 
-## 2:10–2:45 — Project 3: Keyboard Dash
+## 2:15–2:45 — Project 3: Keyboard Dash
 
 `[Point at the three-lane falling-letter diagram.]`
 
@@ -83,7 +83,7 @@ That's my presentation. // Three projects — from operations research to rhythm
 
 1. **"UrMap asks not *which path is shortest*, but *which path is best* — and turns that into a solvable Pareto problem."**
 2. **"In Lingmo, the score is ink; in Keyboard Dash, the health bar is your character's position."**
-3. **"The website you're seeing is my fourth project — bilingual, theme-switchable, and written from scratch."**
+3. **"The website you're seeing is my fourth project — bilingual, theme-switchable, and tuned for feeling, not just looking."**
 
 ---
 
@@ -98,6 +98,9 @@ A: We compared its routes against an offline MILP model and a dynamic-programmin
 **Q: What was the hardest part?**
 A: Modeling "comfort" and "companionship" as numbers. We had to define measurable proxies — shade, slope, scenery, and waiting time — before optimization was even possible.
 
+**Q: What do you mean by "feeling" in design?**
+A: It's the part you can't see in a screenshot — how a transition eases, how a card responds to the cursor, whether a click feels instant. I polish those details because they decide whether a product feels alive.
+
 **Q: Did you write all three projects yourself?**
 A: UrMap was a team project; Lingmo and Keyboard Dash I built solo. This website I also built solo.
 
@@ -108,5 +111,6 @@ A: UrMap was a team project; Lingmo and Keyboard Dash I built solo. This website
 - **Slow down.** Nervous speakers speed up; pause half a second after each `//`.
 - **Don't memorize word-for-word.** Memorize the three anchor lines and speak the rest naturally.
 - **Let the screen do the talking.** Point first, explain second, then look back at the audience.
-- **Rehearse once with a timer.** If you reach Keyboard Dash after 3:00, skip the "About me" paragraph.
+- **Rehearse once with a timer.** If you're behind, shorten the live demo — never cut the "looking and feeling" line; it's your own design statement.
+- **Slow down on "feeling".** It's the one line that sounds most like you — let it land.
 - **If you lose your place**, say "Let me show you what I mean," and demo the site — it always buys a few seconds.
