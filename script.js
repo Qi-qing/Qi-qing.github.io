@@ -32,6 +32,7 @@
     let particles = [];
     let width = 0, height = 0;
     let isDark = root.getAttribute('data-theme') !== 'light';
+    let loopTick = 0;
 
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -40,13 +41,14 @@
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(Math.floor((width * height) / 16000), 90);
+      // 连线是 O(n²)，把粒子数砍到 45 以内是流畅度关键
+      const count = Math.min(Math.floor((width * height) / 26000), 45);
       particles = Array.from({ length: count }, function () {
         return {
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: (Math.random() - 0.5) * 0.7,
           r: Math.random() * 1.6 + 0.6
         };
       });
@@ -61,38 +63,43 @@
       ctx.clearRect(0, 0, width, height);
       const linkColor = isDark ? '139, 92, 246' : '100, 80, 180';
       const dotColor = isDark ? '196, 181, 253' : '90, 70, 160';
-      const linkDist = 130;
+      const linkDistSq = 110 * 110;
+      const mouseDistSq = 130 * 130;
 
-      particles.forEach(function (p) {
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
         if (p.x < 0 || p.x > width) p.vx *= -1;
         if (p.y < 0 || p.y > height) p.vy *= -1;
 
-        // 鼠标轻微排斥
+        // 鼠标轻微排斥：先用平方距离过滤，避免每颗粒子开方
         const dx = p.x - mouseX, dy = p.y - mouseY;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 130 && dist > 0) {
-          p.x += (dx / dist) * 0.6;
-          p.y += (dy / dist) * 0.6;
+        const dSq = dx * dx + dy * dy;
+        if (dSq < mouseDistSq && dSq > 0) {
+          const d = Math.sqrt(dSq);
+          p.x += (dx / d) * 0.6;
+          p.y += (dy / d) * 0.6;
         }
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(' + dotColor + ', 0.55)';
         ctx.fill();
-      });
+      }
 
       for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
         for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < linkDist) {
+          const b = particles[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < linkDistSq) {
+            const d = Math.sqrt(dSq);
             ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = 'rgba(' + linkColor + ', ' + (0.18 * (1 - d / linkDist)) + ')';
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = 'rgba(' + linkColor + ', ' + (0.18 * (1 - d / 110)) + ')';
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -100,22 +107,33 @@
       }
     }
 
+    // 光晕用 rAF 合并高频 mousemove，避免每帧多次写内联样式
+    let glowX = -1000, glowY = -1000, glowQueued = false;
+    function flushGlow() {
+      glowQueued = false;
+      if (!cursorGlow) return;
+      cursorGlow.style.transform = 'translate3d(' + (glowX - 210) + 'px, ' + (glowY - 210) + 'px, 0)';
+      cursorGlow.style.opacity = glowX < -900 ? '0' : '1';
+    }
     document.addEventListener('mousemove', function (e) {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      if (cursorGlow) {
-        cursorGlow.style.transform = 'translate(' + (e.clientX - 210) + 'px, ' + (e.clientY - 210) + 'px)';
-        cursorGlow.style.opacity = '1';
-      }
+      glowX = e.clientX;
+      glowY = e.clientY;
+      if (!glowQueued) { glowQueued = true; requestAnimationFrame(flushGlow); }
     }, { passive: true });
 
     document.addEventListener('mouseleave', function () {
-      if (cursorGlow) cursorGlow.style.opacity = '0';
       mouseX = -1000; mouseY = -1000;
+      glowX = -1000; glowY = -1000;
+      if (!glowQueued) { glowQueued = true; requestAnimationFrame(flushGlow); }
     });
 
     (function loop() {
-      drawParticles();
+      // 页面不可见 / 彩蛋播放时暂停背景绘制；背景固定 30fps 即可
+      if (!document.hidden && !document.body.classList.contains('collapse-mode') && loopTick++ % 2 === 0) {
+        drawParticles();
+      }
       requestAnimationFrame(loop);
     })();
   }
@@ -358,6 +376,8 @@
       let frame = null, active = false;
 
       function render() {
+        // 彩蛋播放时让出主线程，避免 rAF 写 transform 和掉落动画抢帧
+        if (document.body.classList.contains('collapse-mode')) { frame = null; return; }
         currentX += (targetX - currentX) * 0.28;
         currentY += (targetY - currentY) * 0.28;
         card.style.transform = 'perspective(1000px) rotateX(' + currentX.toFixed(2) + 'deg) rotateY(' + currentY.toFixed(2) + 'deg) translateY(-4px)';
@@ -449,7 +469,7 @@
     }
   }
 
-  /* ---------- 彩蛋：2 秒内连点 3 次非交互处 → 卡片撞底回弹后掉出 ---------- */
+  /* ---------- 彩蛋：2 秒内连点 3 次非交互处 → 卡片掉落、撞底回弹一次后掉出 ---------- */
   const collapseCards = Array.from(document.querySelectorAll(
     '.project-card, .skill-category, .info-card, .stat, .timeline-item, .code-card, .contact-card'
   ));
@@ -459,12 +479,17 @@
     el.style.setProperty('--fall-r', ((i % 2) ? 1 : -1) * (8 + (i % 4) * 4) + 'deg');
   });
   function measureHitY() {
-    collapseCards.forEach(function (el) {
+    // 先集中读、再集中写，避免逐个元素 getBoundingClientRect 造成布局抖动
+    const hits = collapseCards.map(function (el) {
       const section = el.closest('section') || el.parentElement;
-      if (!section) return;
+      if (!section) return null;
+      const sectionRect = section.getBoundingClientRect();
+      const cardRect = el.getBoundingClientRect();
       // 撞击面 = 该卡片所在 section 的底缘
-      const gap = section.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom - 4;
-      el.style.setProperty('--hit-y', Math.max(40, Math.round(gap)) + 'px');
+      return { el: el, y: Math.max(40, Math.round(sectionRect.bottom - cardRect.bottom - 4)) };
+    });
+    hits.forEach(function (hit) {
+      if (hit) hit.el.style.setProperty('--hit-y', hit.y + 'px');
     });
   }
 
@@ -486,8 +511,8 @@
       setTimeout(function () {
         document.body.classList.remove('collapse-recover');
         collapseBusy = false;
-      }, 1250);
-    }, 2200);
+      }, 700);
+    }, 1300);
   }
   document.addEventListener('pointerdown', function (e) {
     if (e.button !== 0 || collapseBusy || isInteractive(e.target)) return;

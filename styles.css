@@ -451,8 +451,9 @@ svg { display: block; }
 
 /* ---------- 自定义光标贴图 ---------- */
 @media (hover: hover) and (pointer: fine) {
-  body { cursor: url('assets/cursor-default.svg') 25 15, auto; }
-  a, button, [role="button"], .rail-dot { cursor: url('assets/cursor-hover.svg') 31 19, pointer; }
+  /* 热点落在贴图左上顶点，和常规鼠标一致（不再贴在右边缘） */
+  body { cursor: url('assets/cursor-default.svg') 5 5, auto; }
+  a, button, [role="button"], .rail-dot { cursor: url('assets/cursor-hover.svg') 6 6, pointer; }
 }
 
 /* ---------- 页面边缘淡蓝荧光呼吸外框 ---------- */
@@ -554,7 +555,7 @@ body::after {
 }
 @keyframes sectionSweep { from { background-position: 150% 0; } to { background-position: -80% 0; } }
 
-/* ---------- 彩蛋：连点非交互处，卡片拔钉 → 撞底回弹 → 掉出 → 浮现 ---------- */
+/* ---------- 彩蛋：连点非交互处，卡片掉落 → 撞底回弹一次 → 掉出 → 浮现 ---------- */
 body.collapse-mode .project-card,
 body.collapse-mode .skill-category,
 body.collapse-mode .info-card,
@@ -562,47 +563,35 @@ body.collapse-mode .stat,
 body.collapse-mode .timeline-item,
 body.collapse-mode .code-card,
 body.collapse-mode .contact-card {
-  animation: cardUnpin 1.45s linear both;
-  animation-delay: calc(var(--collapse-i, 0) * 28ms);
-  transform-origin: center center;
+  animation: cardDrop 1.1s both;
+  animation-delay: calc(var(--collapse-i, 0) * 10ms);
+  transition: none !important;
+  will-change: transform, opacity;
 }
-@keyframes cardUnpin {
+/* 只动 transform / opacity，全部走合成层；不再做 scale 形变或 filter 模糊 */
+@keyframes cardDrop {
   0% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1;
-    animation-timing-function: cubic-bezier(0.3, 1.3, 0.6, 1);
+    transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.5);
   }
-  5% {
-    transform: translate3d(0, -7px, 0) rotate(-1deg) scale(1); opacity: 1;
-    animation-timing-function: cubic-bezier(0.45, 0, 0.92, 0.5);
+  8% {
+    transform: translate3d(0, -6px, 0) rotate(-1deg); opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.95, 0.45);
   }
-  /* 第一次撞底：压扁 */
-  34% {
-    transform: translate3d(var(--fall-x, 0px), var(--hit-y, 140px), 0) rotate(calc(var(--fall-r, 10deg) * 0.3)) scale(1.045, 0.87); opacity: 1;
-    animation-timing-function: cubic-bezier(0.2, 0.8, 0.35, 1);
+  40% {
+    transform: translate3d(var(--fall-x, 0px), var(--hit-y, 140px), 0) rotate(calc(var(--fall-r, 10deg) * 0.25)); opacity: 1;
+    animation-timing-function: cubic-bezier(0.2, 0.75, 0.35, 1);
   }
-  /* 第一次回弹：拉伸，幅度最大 */
-  44% {
-    transform: translate3d(calc(var(--fall-x, 0px) * -0.35), calc(var(--hit-y, 140px) - 66px), 0) rotate(calc(var(--fall-r, 10deg) * -0.2)) scale(0.97, 1.045); opacity: 1;
+  50% {
+    transform: translate3d(calc(var(--fall-x, 0px) * -0.3), calc(var(--hit-y, 140px) - 52px), 0) rotate(calc(var(--fall-r, 10deg) * -0.15)); opacity: 1;
     animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
   }
-  /* 第二次撞底：压扁（幅度更小） */
-  56% {
-    transform: translate3d(var(--fall-x, 0px), var(--hit-y, 140px), 0) rotate(calc(var(--fall-r, 10deg) * 0.22)) scale(1.025, 0.92); opacity: 1;
-    animation-timing-function: cubic-bezier(0.2, 0.8, 0.35, 1);
-  }
-  /* 第二次回弹：小幅 */
-  64% {
-    transform: translate3d(calc(var(--fall-x, 0px) * -0.2), calc(var(--hit-y, 140px) - 22px), 0) rotate(calc(var(--fall-r, 10deg) * -0.08)) scale(0.99, 1.015); opacity: 1;
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
-  }
-  /* 再次落下，穿过底缘 */
-  72% {
-    transform: translate3d(var(--fall-x, 0px), var(--hit-y, 140px), 0) rotate(calc(var(--fall-r, 10deg) * 0.3)) scale(1.01, 0.97); opacity: 1;
+  62% {
+    transform: translate3d(var(--fall-x, 0px), var(--hit-y, 140px), 0) rotate(calc(var(--fall-r, 10deg) * 0.18)); opacity: 1;
     animation-timing-function: cubic-bezier(0.55, 0, 0.92, 0.5);
   }
-  /* 掉出屏幕 */
   100% {
-    transform: translate3d(var(--fall-x, 0px), 115vh, 0) rotate(var(--fall-r, 10deg)) scale(1); opacity: 0;
+    transform: translate3d(var(--fall-x, 0px), 115vh, 0) rotate(var(--fall-r, 10deg)); opacity: 0;
   }
 }
 body.collapse-recover .project-card,
@@ -612,13 +601,18 @@ body.collapse-recover .stat,
 body.collapse-recover .timeline-item,
 body.collapse-recover .code-card,
 body.collapse-recover .contact-card {
-  animation: cardRehang 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--collapse-i, 0) * 20ms);
+  animation: cardRehang 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--collapse-i, 0) * 10ms);
+  transition: none !important;
+  will-change: transform, opacity;
 }
 @keyframes cardRehang {
-  0%   { transform: translate3d(0, 42px, 0) scale(0.94); opacity: 0; filter: blur(7px); }
-  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; filter: blur(0); }
+  0%   { transform: translate3d(0, 30px, 0); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
 }
+/* 掉落期间让全屏粒子/光晕让路，避免和卡片动画抢帧 */
+body.collapse-mode #particles,
+body.collapse-mode .cursor-glow { opacity: 0 !important; }
 
 /* ---------- 主题 / 语言切换转场 ---------- */
 ::view-transition-old(root), ::view-transition-new(root) {
