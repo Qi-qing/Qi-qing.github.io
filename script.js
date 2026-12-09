@@ -453,13 +453,17 @@
   const collapseCards = Array.from(document.querySelectorAll(
     '.project-card, .skill-category, .info-card, .stat, .timeline-item, .code-card, .contact-card'
   ));
-  collapseCards.forEach(function (el, i) { el.style.setProperty('--collapse-i', String(i)); });
+  collapseCards.forEach(function (el, i) {
+    el.style.setProperty('--collapse-i', String(i));
+    el.style.setProperty('--fall-x', ((i % 3) - 1) * 26 + 'px');
+    el.style.setProperty('--fall-r', ((i % 2) ? 1 : -1) * (8 + (i % 4) * 4) + 'deg');
+  });
 
   let clickBurst = [];
   let collapseBusy = false;
   function isInteractive(el) {
     return !!(el.closest && el.closest(
-      'a, button, input, textarea, select, label, [role="button"], .project-card, .skill-category, .info-card, .guide-card, .section-rail, .navbar, .now-viewing, .back-to-top'
+      'a, button, input, textarea, select, label, [role="button"], [contenteditable="true"], .guide-card, .section-rail, .navbar, .now-viewing, .back-to-top'
     ));
   }
   function triggerCollapse() {
@@ -472,8 +476,8 @@
       setTimeout(function () {
         document.body.classList.remove('collapse-recover');
         collapseBusy = false;
-      }, 1100);
-    }, 620);
+      }, 1050);
+    }, 1650);
   }
   document.addEventListener('pointerdown', function (e) {
     if (e.button !== 0 || collapseBusy || isInteractive(e.target)) return;
