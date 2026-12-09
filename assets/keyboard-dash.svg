@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="Keyboard Dash — three-lane typing rhythm game">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0891b2"/><stop offset="0.5" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="lane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="rgba(255,255,255,0.02)"/><stop offset="1" stop-color="rgba(255,255,255,0.10)"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+
+  <rect width="800" height="420" fill="url(#bg)"/>
+  <circle cx="120" cy="70" r="120" fill="#67e8f9" opacity="0.14" filter="url(#blur)"/>
+  <circle cx="700" cy="360" r="130" fill="#f0abfc" opacity="0.14" filter="url(#blur)"/>
+
+  <!-- three lanes -->
+  <g>
+    <rect x="180" y="30" width="130" height="360" fill="url(#lane)" stroke="rgba(255,255,255,0.12)"/>
+    <rect x="335" y="30" width="130" height="360" fill="url(#lane)" stroke="rgba(255,255,255,0.12)"/>
+    <rect x="490" y="30" width="130" height="360" fill="url(#lane)" stroke="rgba(255,255,255,0.12)"/>
+  </g>
+
+  <!-- falling letters -->
+  <g font-family="Inter, sans-serif" font-weight="800" text-anchor="middle" font-size="34" fill="#fff">
+    <g opacity="0.55"><text x="245" y="96">Q</text><text x="400" y="72">W</text><text x="555" y="120">E</text></g>
+    <g opacity="0.8"><text x="245" y="176">A</text><text x="400" y="156">S</text><text x="555" y="196">D</text></g>
+    <g><text x="245" y="256">Z</text><text x="400" y="246">X</text><text x="555" y="266">C</text></g>
+  </g>
+
+  <!-- judgment line -->
+  <line x1="150" y1="315" x2="650" y2="315" stroke="#fde68a" stroke-width="3"/>
+  <text x="120" y="320" fill="#fde68a" font-family="Inter, sans-serif" font-size="12" font-weight="700" text-anchor="end">HIT</text>
+
+  <!-- character / health bar -->
+  <g transform="translate(60,300)">
+    <circle cx="0" cy="-18" r="15" fill="#fff"/>
+    <rect x="-22" y="8" width="44" height="10" rx="5" fill="rgba(0,0,0,0.4)"/>
+    <rect x="-22" y="8" width="34" height="10" rx="5" fill="#4ade80"/>
+  </g>
+
+  <!-- 26 letters note -->
+  <g font-family="Inter, sans-serif" fill="#fff">
+    <rect x="500" y="360" width="260" height="36" rx="8" fill="rgba(0,0,0,0.32)"/>
+    <text x="516" y="384" font-size="14">26 letters · 3 lanes · 1 health bar</text>
+  </g>
+</svg>

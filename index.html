@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="项梓敖 Ziao Xiang — CUHK-SZ 人工智能学院大一新生。探索我的项目、技能与成长记录。" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>项梓敖 · Ziao Xiang | 个人网站</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 背景装饰 -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- 右侧章节导航 -->
+  <nav class="section-rail" id="sectionRail" aria-label="章节导航">
+    <a href="#home" class="rail-dot active" data-label="首页"><span></span></a>
+    <a href="#about" class="rail-dot" data-label="关于"><span></span></a>
+    <a href="#skills" class="rail-dot" data-label="技能"><span></span></a>
+    <a href="#projects" class="rail-dot" data-label="项目"><span></span></a>
+    <a href="#experience" class="rail-dot" data-label="经历"><span></span></a>
+    <a href="#contact" class="rail-dot" data-label="联系"><span></span></a>
+  </nav>
+
+  <!-- 当前章节提示 -->
+  <div class="now-viewing" id="nowViewing" aria-hidden="true">
+    <span class="now-viewing-line"></span>
+    <span class="now-viewing-text" id="nowViewingText">首页</span>
+    <span class="now-viewing-index" id="nowViewingIndex">01 / 06</span>
+  </div>
+
+  <!-- 回到顶部 -->
+  <button class="back-to-top" id="backToTop" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- 导航栏 -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="Home">
+        <span class="logo-mark">Z</span>
+        <span class="logo-text">ZIAO<span class="accent">.</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-zh="首页" data-en="Home">首页</a>
+        <a href="#about" class="nav-link" data-zh="关于" data-en="About">关于</a>
+        <a href="#skills" class="nav-link" data-zh="技能" data-en="Skills">技能</a>
+        <a href="#projects" class="nav-link" data-zh="项目" data-en="Projects">项目</a>
+        <a href="#experience" class="nav-link" data-zh="经历" data-en="Journey">经历</a>
+        <a href="#contact" class="nav-link" data-zh="联系" data-en="Contact">联系</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" aria-label="Switch language" title="Switch language">
+          <span id="langLabel">EN</span>
+        </button>
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- 首屏 -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span data-zh="欢迎来到我的个人空间" data-en="Welcome to my corner of the web">欢迎来到我的个人空间</span>
+          </div>
+          <h1 class="hero-title">
+            <span data-zh="你好，我是" data-en="Hi, I'm">你好，我是</span> <span class="gradient-text" data-zh="项梓敖" data-en="Ziao Xiang">项梓敖</span>
+          </h1>
+          <h2 class="hero-subtitle">
+            <span data-zh="我是一名" data-en="I'm a">我是一名</span> <span class="typed-wrapper"><span id="typed"></span><span class="cursor"></span></span>
+          </h2>
+          <p class="hero-desc" data-zh="香港中文大学（深圳）人工智能学院大一新生。热爱用代码构建有趣的产品，也沉迷于打磨每一个像素的细节。这里是我的作品、思考与成长记录。" data-en="Freshman at the School of Artificial Intelligence, CUHK-SZ. I love building things with code and obsessing over every pixel. This is where I share my projects, thoughts, and journey.">香港中文大学（深圳）人工智能学院大一新生。热爱用代码构建有趣的产品，也沉迷于打磨每一个像素的细节。这里是我的作品、思考与成长记录。</p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary"><span data-zh="查看我的项目" data-en="Explore My Projects">查看我的项目</span> <span aria-hidden="true">→</span></a>
+            <a href="#contact" class="btn btn-outline" data-zh="联系我" data-en="Get in Touch">联系我</a>
+          </div>
+          <div class="socials" aria-label="Social links">
+            <a href="https://github.com/Qi-qing" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+            </a>
+            <a href="mailto:1597050395@qq.com" aria-label="Email" title="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="code-card">
+            <div class="card-header">
+              <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+              <span class="card-title">about-me.js</span>
+            </div>
+            <pre class="code-body"><code><span class="c-key">const</span> <span class="c-var">me</span> = {
+  <span class="c-prop">name</span>: <span class="c-str">'Ziao Xiang'</span>,
+  <span class="c-prop">role</span>: <span class="c-str">'AI Freshman @ CUHK-SZ'</span>,
+  <span class="c-prop">school</span>: <span class="c-str">'SAI'</span>,
+  <span class="c-prop">location</span>: <span class="c-str">'Shenzhen, China'</span>,
+  <span class="c-prop">passions</span>: [<span class="c-str">'Code'</span>, <span class="c-str">'AI'</span>, <span class="c-str">'Design'</span>],
+  <span class="c-prop">available</span>: <span class="c-bool">true</span>
+};
+
+<span class="c-fn">build</span>(me).<span class="c-fn">then</span>(<span class="c-var">result</span> =&gt; {
+  <span class="c-com">// keep learning, keep building ✨</span>
+  <span class="c-fn">console</span>.<span class="c-fn">log</span>(result);
+});</code></pre>
+          </div>
+          <div class="floating-chip chip-1" data-zh="⚡ 快速学习" data-en="⚡ Fast Learner">⚡ 快速学习</div>
+          <div class="floating-chip chip-2" data-zh="🎨 注重细节" data-en="🎨 Detail-oriented">🎨 注重细节</div>
+          <div class="floating-chip chip-3" data-zh="🚀 保持好奇" data-en="🚀 Always Curious">🚀 保持好奇</div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll down">
+        <span class="mouse"><span class="wheel"></span></span>
+        <span data-zh="向下探索" data-en="Scroll Down">向下探索</span>
+      </a>
+    </section>
+
+    <!-- 关于 -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-tag" data-zh="01 / 关于我" data-en="01 / About Me">01 / 关于我</span>
+          <h2 class="section-title"><span data-zh="一点点" data-en="A Little">一点点</span> <span class="gradient-text" data-zh="介绍" data-en="About Me">介绍</span></h2>
+          <p class="section-subtitle" data-zh="了解我是谁，以及我为什么热爱这件事。" data-en="Who I am and why I love what I do.">了解我是谁，以及我为什么热爱这件事。</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p data-zh="我是项梓敖，香港中文大学（深圳）人工智能学院的一名大一新生。我对人工智能与 Web 开发充满热情，喜欢把脑海里的想法变成真实可用的产品。" data-en="I'm Ziao Xiang, a freshman at the School of Artificial Intelligence, CUHK-SZ. I'm passionate about AI and web development, and I love turning ideas into real, usable products.">我是项梓敖，香港中文大学（深圳）人工智能学院的一名大一新生。我对人工智能与 Web 开发充满热情，喜欢把脑海里的想法变成真实可用的产品。</p>
+            <p data-zh="我相信好的设计不只是看起来漂亮，更是让使用的人感到自然和愉悦。大学刚开始，我正在不断探索、学习，并用项目记录下每一步成长。" data-en="I believe good design isn't just about looking good — it's about feeling natural to the people who use it. My university journey has just begun, and I'm exploring, learning, and documenting every step through projects.">我相信好的设计不只是看起来漂亮，更是让使用的人感到自然和愉悦。大学刚开始，我正在不断探索、学习，并用项目记录下每一步成长。</p>
+            <div class="stats">
+              <div class="stat"><strong data-count="3">0</strong><span data-zh="完成项目" data-en="Projects Built">完成项目</span></div>
+              <div class="stat"><strong data-count="3">0</strong><span data-zh="GitHub 仓库" data-en="GitHub Repos">GitHub 仓库</span></div>
+              <div class="stat"><strong data-count="1">0</strong><span data-zh="年编程经验" data-en="Year Coding">年编程经验</span></div>
+              <div class="stat"><strong>∞</strong><span data-zh="好奇心" data-en="Curiosity">好奇心</span></div>
+            </div>
+          </div>
+          <div class="about-cards reveal">
+            <div class="info-card">
+              <span class="info-icon">🎓</span>
+              <div><h3 data-zh="就读院校" data-en="Studying At">就读院校</h3><p data-zh="香港中文大学（深圳）· 人工智能学院" data-en="CUHK-SZ · School of AI">香港中文大学（深圳）· 人工智能学院</p></div>
+            </div>
+            <div class="info-card">
+              <span class="info-icon">🎯</span>
+              <div><h3 data-zh="专注领域" data-en="Focus Areas">专注领域</h3><p data-zh="人工智能 · Web 开发 · 产品设计" data-en="AI · Web Dev · Product Design">人工智能 · Web 开发 · 产品设计</p></div>
+            </div>
+            <div class="info-card">
+              <span class="info-icon">📍</span>
+              <div><h3 data-zh="所在城市" data-en="Based In">所在城市</h3><p data-zh="中国 · 深圳" data-en="Shenzhen, China">中国 · 深圳</p></div>
+            </div>
+            <div class="info-card">
+              <span class="info-icon">💼</span>
+              <div><h3 data-zh="当前状态" data-en="Current Status">当前状态</h3><p data-zh="大一新生 · 持续探索中" data-en="Freshman · Always exploring">大一新生 · 持续探索中</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技能 -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-tag" data-zh="02 / 技能栈" data-en="02 / Tech Stack">02 / 技能栈</span>
+          <h2 class="section-title"><span data-zh="我的" data-en="My">我的</span> <span class="gradient-text" data-zh="工具箱" data-en="Toolbox">工具箱</span></h2>
+          <p class="section-subtitle" data-zh="我正在学习与使用的技术与工具。" data-en="Technologies and tools I'm learning and using.">我正在学习与使用的技术与工具。</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-category reveal">
+            <div class="category-head"><span class="cat-icon">🖥️</span><h3 data-zh="前端开发" data-en="Frontend">前端开发</h3></div>
+            <div class="skill-tags">
+              <span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span>
+              <span class="tag">React</span><span class="tag">Vue</span><span class="tag">Tailwind CSS</span>
+            </div>
+          </div>
+          <div class="skill-category reveal">
+            <div class="category-head"><span class="cat-icon">⚙️</span><h3 data-zh="算法与优化" data-en="Algorithms & Optimization">算法与优化</h3></div>
+            <div class="skill-tags">
+              <span class="tag" data-zh="运筹学" data-en="Operations Research">运筹学</span><span class="tag" data-zh="Pareto 优化" data-en="Pareto Optimization">Pareto 优化</span><span class="tag">MILP / DP</span>
+              <span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Git</span>
+            </div>
+          </div>
+          <div class="skill-category reveal">
+            <div class="category-head"><span class="cat-icon">🎨</span><h3 data-zh="设计与工具" data-en="Design & Tools">设计与工具</h3></div>
+            <div class="skill-tags">
+              <span class="tag">Figma</span><span class="tag">GitHub Pages</span><span class="tag">VS Code</span>
+              <span class="tag">UI/UX Design</span><span class="tag">Linux</span><span class="tag">Photoshop</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 项目 -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-tag" data-zh="03 / 精选项目" data-en="03 / Featured Projects">03 / 精选项目</span>
+          <h2 class="section-title"><span data-zh="近期" data-en="Recent">近期</span> <span class="gradient-text" data-zh="作品" data-en="Work">作品</span></h2>
+          <p class="section-subtitle" data-zh="一些我亲手做过的项目。" data-en="A few projects I've built along the way.">一些我亲手做过的项目。</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-visual"><img src="assets/urmap.svg" alt="UrMap — 校园路线与 Pareto 前沿 / campus routes and Pareto frontier" /></div>
+            <div class="project-body">
+              <div class="project-meta"><span class="project-type" data-zh="小组合作 · 运筹学" data-en="Team Project · OR">小组合作 · 运筹学</span><span class="project-year">2026</span></div>
+              <h3>UrMap of CUHK-SZ</h3>
+              <p data-zh="一个不只找「最短」、而是用运筹学找出「最好走」的校园导航——把风景、舒适和陪伴写进目标函数，一个人的哪条路更好、两个人的时间如何对齐，都变成可求解的 Pareto 最优。" data-en="A campus navigation app that finds not the shortest but the best walk — encoding scenery, comfort, and companionship into an optimization objective, so that one person's ideal route and two people's shared time both become solvable Pareto-optimal paths.">一个不只找「最短」、而是用运筹学找出「最好走」的校园导航——把风景、舒适和陪伴写进目标函数，一个人的哪条路更好、两个人的时间如何对齐，都变成可求解的 Pareto 最优。</p>
+              <div class="project-details">
+                <div class="detail-item">
+                  <span class="detail-label" data-zh="问题" data-en="Problem">问题</span>
+                  <p data-zh="最短的路不一定最好走。校园里的风景、坡度、树荫和同伴，都会影响一段路的体验。" data-en="The shortest path isn't always the best walk. Scenery, shade, slope, and companionship all shape how a route feels.">最短的路不一定最好走。校园里的风景、坡度、树荫和同伴，都会影响一段路的体验。</p>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label" data-zh="方法" data-en="Approach">方法</span>
+                  <p data-zh="把风景、舒适和陪伴量化进目标函数，用多目标优化求 Pareto 最优解集，而不是单一的最短距离。" data-en="Quantify scenery, comfort, and companionship into the objective, then solve for a Pareto-optimal set instead of a single shortest distance.">把风景、舒适和陪伴量化进目标函数，用多目标优化求 Pareto 最优解集，而不是单一的最短距离。</p>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label" data-zh="验证" data-en="Validation">验证</span>
+                  <p data-zh="用 MILP 与动态规划对结果做交叉验证，确保浏览器里的秒级计算与离线最优解一致。" data-en="Cross-check results with MILP and dynamic programming, keeping browser-side second-level computation consistent with offline optima.">用 MILP 与动态规划对结果做交叉验证，确保浏览器里的秒级计算与离线最优解一致。</p>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label" data-zh="结果" data-en="Outcome">结果</span>
+                  <p data-zh="一个人的偏好路线、两个人的时间对齐，都变成可求解的问题；纯前端部署，无需后端。" data-en="One person's preferred route and two people's synchronized time both become solvable — fully front-end, no backend.">一个人的偏好路线、两个人的时间对齐，都变成可求解的问题；纯前端部署，无需后端。</p>
+                </div>
+              </div>
+              <div class="project-stack"><span>JavaScript</span><span>Pareto</span><span>MILP / DP</span><span>GitHub Pages</span></div>
+              <div class="project-links">
+                <a href="https://qi-qing.github.io/UrMap-of-CUHK-SZ/" target="_blank" rel="noopener"><span data-zh="在线体验" data-en="Live Demo">在线体验</span> →</a>
+                <a href="https://github.com/Qi-qing" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual project-visual--image"><img src="assets/lingmo-cover.jpg" alt="泠墨 — 中文节奏游戏 / Chinese rhythm game scored in ink" /></div>
+            <div class="project-body">
+              <div class="project-meta"><span class="project-type" data-zh="网页游戏" data-en="Web Game">网页游戏</span><span class="project-year">2026</span></div>
+              <h3>泠墨 · Lingmo</h3>
+              <p data-zh="把诗「打」出来、把字「写」出来——以墨为判分的中文节奏游戏。" data-en="Type the poem, write the character — a Chinese rhythm game scored in ink.">把诗「打」出来、把字「写」出来——以墨为判分的中文节奏游戏。</p>
+              <div class="project-details">
+                <div class="detail-item">
+                  <span class="detail-label" data-zh="创意" data-en="Idea">创意</span>
+                  <p data-zh="把中文诗词的书写体验搬进节奏游戏：不是打字母，而是把整首诗「打」出来。" data-en="Bring Chinese poetry into a rhythm game: instead of typing letters, you type out an entire poem.">把中文诗词的书写体验搬进节奏游戏：不是打字母，而是把整首诗「打」出来。</p>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label" data-zh="机制" data-en="Mechanic">机制</span>
+                  <p data-zh="字随节拍落下，在判定线上敲出诗句；落笔的墨色深浅，就是你的得分反馈。" data-en="Characters fall with the beat; strike them on the judgment line, and the ink's depth becomes your score.">字随节拍落下，在判定线上敲出诗句；落笔的墨色深浅，就是你的得分反馈。</p>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label" data-zh="体验" data-en="Experience">体验</span>
+                  <p data-zh="用「墨」替代常见的分数条，让判分本身也成为视觉语言的一部分。" data-en="Ink replaces the usual score bar, making the scoring itself part of the visual language.">用「墨」替代常见的分数条，让判分本身也成为视觉语言的一部分。</p>
+                </div>
+              </div>
+              <div class="project-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
+              <div class="project-links">
+                <a href="https://qi-qing.github.io/lingmo/" target="_blank" rel="noopener"><span data-zh="在线体验" data-en="Live Demo">在线体验</span> →</a>
+                <a href="https://github.com/Qi-qing" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual"><img src="assets/keyboard-dash.svg" alt="Keyboard Dash — 三轨打字节奏游戏 / three-lane typing rhythm game" /></div>
+            <div class="project-body">
+              <div class="project-meta"><span class="project-type" data-zh="网页游戏" data-en="Web Game">网页游戏</span><span class="project-year">2026</span></div>
+              <h3>Keyboard Dash · KD</h3>
+              <p data-zh="三轨打字节奏游戏：26 个字母飞向判定线，角色位置就是你的血条。" data-en="A three-lane typing rhythm game: 26 letters fly at the judgment line, and your character's position is the health bar.">三轨打字节奏游戏：26 个字母飞向判定线，角色位置就是你的血条。</p>
+              <div class="project-details">
+                <div class="detail-item">
+                  <span class="detail-label" data-zh="玩法" data-en="Gameplay">玩法</span>
+                  <p data-zh="三条轨道同时下落字母，在判定线上按下对应键；26 个字母构成完整的输入空间。" data-en="Letters fall down three lanes at once — hit the matching key at the judgment line, with all 26 letters in play.">三条轨道同时下落字母，在判定线上按下对应键；26 个字母构成完整的输入空间。</p>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label" data-zh="设计" data-en="Design">设计</span>
+                  <p data-zh="角色在赛道上的位置就是血条——不用额外 UI，玩家一眼就能读出自己的状态。" data-en="The character's position on the track is the health bar — no extra UI needed, your status reads at a glance.">角色在赛道上的位置就是血条——不用额外 UI，玩家一眼就能读出自己的状态。</p>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label" data-zh="技术" data-en="Tech">技术</span>
+                  <p data-zh="纯 HTML / CSS / JavaScript 实现，零依赖，直接部署在 GitHub Pages。" data-en="Built with plain HTML, CSS, and JavaScript — zero dependencies, deployed straight to GitHub Pages.">纯 HTML / CSS / JavaScript 实现，零依赖，直接部署在 GitHub Pages。</p>
+                </div>
+              </div>
+              <div class="project-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
+              <div class="project-links">
+                <a href="https://qi-qing.github.io/Keyboard-Dash/" target="_blank" rel="noopener"><span data-zh="在线体验" data-en="Live Demo">在线体验</span> →</a>
+                <a href="https://github.com/Qi-qing" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 经历 -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-tag" data-zh="04 / 成长轨迹" data-en="04 / Journey">04 / 成长轨迹</span>
+          <h2 class="section-title"><span data-zh="我的" data-en="My">我的</span> <span class="gradient-text" data-zh="经历" data-en="Journey">经历</span></h2>
+          <p class="section-subtitle" data-zh="一路走来的重要节点。" data-en="Milestones along the way.">一路走来的重要节点。</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2026 — <span data-zh="至今" data-en="Present">至今</span></span>
+              <h3 data-zh="人工智能学院大一新生 · 香港中文大学（深圳）" data-en="Freshman, School of AI · CUHK-SZ">人工智能学院大一新生 · 香港中文大学（深圳）</h3>
+              <p data-zh="在 SAI 系统学习人工智能基础知识，同时探索 Web 开发与产品设计，用项目把课堂所学付诸实践。" data-en="Studying AI fundamentals at SAI while exploring web development and product design — turning what I learn into real projects.">在 SAI 系统学习人工智能基础知识，同时探索 Web 开发与产品设计，用项目把课堂所学付诸实践。</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2026</span>
+              <h3 data-zh="完成三个 Web 项目 · 从运筹学到节奏游戏" data-en="Built Three Web Projects · From OR to Rhythm Games">完成三个 Web 项目 · 从运筹学到节奏游戏</h3>
+              <p data-zh="小组合作完成 UrMap，独立开发泠墨与 Keyboard Dash，三个项目全部部署在 GitHub Pages。" data-en="Collaborated on UrMap, built Lingmo and Keyboard Dash solo — all three deployed on GitHub Pages.">小组合作完成 UrMap，独立开发泠墨与 Keyboard Dash，三个项目全部部署在 GitHub Pages。</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date" data-zh="起点" data-en="The Beginning">起点</span>
+              <h3 data-zh="写下第一行代码 · 保持好奇" data-en="Wrote My First Line of Code · Stayed Curious">写下第一行代码 · 保持好奇</h3>
+              <p data-zh="因为好奇而开始编程，从那以后一直在学习、尝试、犯错，然后继续创造。" data-en="It started with curiosity. Since then, I've been learning, trying, failing, and creating — again and again.">因为好奇而开始编程，从那以后一直在学习、尝试、犯错，然后继续创造。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <span class="section-tag" data-zh="05 / 保持联系" data-en="05 / Let's Connect">05 / 保持联系</span>
+          <h2 class="contact-title"><span data-zh="有想法？" data-en="Have an idea?">有想法？</span> <span class="gradient-text" data-zh="聊聊吧" data-en="Let's talk">聊聊吧</span></h2>
+          <p class="contact-desc" data-zh="无论是合作项目、技术交流，还是简单打个招呼，我都很乐意听到你的消息。" data-en="Whether it's a collaboration, a tech chat, or just a hello — I'd love to hear from you.">无论是合作项目、技术交流，还是简单打个招呼，我都很乐意听到你的消息。</p>
+          <a href="mailto:1597050395@qq.com" class="btn btn-primary btn-large">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+            <span data-zh="发送邮件" data-en="Send Email">发送邮件</span>
+          </a>
+          <div class="contact-links">
+            <a href="https://github.com/Qi-qing" target="_blank" rel="noopener">GitHub</a>
+            <span class="sep">·</span>
+            <a href="mailto:1597050395@qq.com">Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p data-zh="© 2026 项梓敖. 用热爱与代码构建." data-en="© 2026 Ziao Xiang. Built with passion and code.">© 2026 项梓敖. 用热爱与代码构建.</p>
+      <a href="#home" class="back-top" data-zh="回到顶部 ↑" data-en="Back to Top ↑">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

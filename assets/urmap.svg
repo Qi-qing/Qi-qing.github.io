@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="UrMap — campus routes and Pareto frontier">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/><stop offset="0.55" stop-color="#7c3aed"/><stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="routeA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="routeB" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    </pattern>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+
+  <rect width="800" height="420" fill="url(#bg)"/>
+  <rect width="800" height="420" fill="url(#grid)"/>
+  <circle cx="90" cy="80" r="120" fill="#c084fc" opacity="0.18" filter="url(#soft)"/>
+  <circle cx="700" cy="360" r="140" fill="#22d3ee" opacity="0.12" filter="url(#soft)"/>
+
+  <!-- campus blocks -->
+  <g fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)" stroke-width="1">
+    <rect x="70" y="60" width="120" height="80" rx="8"/>
+    <rect x="250" y="90" width="100" height="60" rx="8"/>
+    <rect x="420" y="60" width="150" height="90" rx="8"/>
+    <rect x="120" y="250" width="140" height="90" rx="8"/>
+    <rect x="330" y="280" width="110" height="70" rx="8"/>
+    <rect x="520" y="230" width="170" height="100" rx="8"/>
+  </g>
+
+  <!-- route A: shortest -->
+  <path d="M120 130 C 240 180, 300 160, 380 200 S 520 280, 600 270" fill="none" stroke="url(#routeA)" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 7"/>
+  <!-- route B: best walk -->
+  <path d="M120 130 C 160 320, 340 360, 430 310 S 560 260, 600 270" fill="none" stroke="url(#routeB)" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- markers -->
+  <g fill="#fff">
+    <circle cx="120" cy="130" r="9"/><circle cx="600" cy="270" r="9"/>
+  </g>
+  <g fill="#0a0a0f" font-family="Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+    <text x="120" y="135">A</text><text x="600" y="275">B</text>
+  </g>
+
+  <!-- legend -->
+  <g font-family="Inter, sans-serif" font-size="14" fill="#fff">
+    <rect x="36" y="356" width="330" height="44" rx="10" fill="rgba(0,0,0,0.28)"/>
+    <line x1="52" y1="372" x2="88" y2="372" stroke="url(#routeA)" stroke-width="4" stroke-dasharray="7 5"/>
+    <text x="98" y="377">Shortest</text>
+    <line x1="196" y1="372" x2="232" y2="372" stroke="url(#routeB)" stroke-width="4"/>
+    <text x="242" y="377">Best walk</text>
+  </g>
+
+  <!-- Pareto inset -->
+  <g transform="translate(610,40)">
+    <rect width="160" height="130" rx="12" fill="rgba(0,0,0,0.3)" stroke="rgba(255,255,255,0.2)"/>
+    <text x="14" y="22" fill="#fff" font-family="Inter, sans-serif" font-size="12" font-weight="700">PARETO FRONTIER</text>
+    <line x1="20" y1="108" x2="146" y2="108" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+    <line x1="20" y1="108" x2="20" y2="34" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+    <path d="M30 100 C 60 96, 70 70, 95 56 S 130 44, 140 40" fill="none" stroke="#fde68a" stroke-width="2.5"/>
+    <g fill="#fff">
+      <circle cx="56" cy="88" r="3.5"/><circle cx="82" cy="66" r="3.5"/><circle cx="110" cy="50" r="3.5"/><circle cx="136" cy="42" r="3.5"/>
+    </g>
+    <text x="128" y="124" fill="rgba(255,255,255,0.7)" font-family="Inter, sans-serif" font-size="10">distance →</text>
+  </g>
+</svg>
