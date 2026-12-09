@@ -460,11 +460,11 @@
   });
   function measureHitY() {
     collapseCards.forEach(function (el) {
-      const group = el.closest('.projects-grid, .skills-grid, .stats, .about-grid, .timeline') ||
-                    el.closest('section') || el.parentElement;
-      if (!group) return;
-      const gap = group.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom - 10;
-      el.style.setProperty('--hit-y', Math.max(46, Math.min(260, Math.round(gap))) + 'px');
+      const section = el.closest('section') || el.parentElement;
+      if (!section) return;
+      // 撞击面 = 该卡片所在 section 的底缘
+      const gap = section.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom - 4;
+      el.style.setProperty('--hit-y', Math.max(40, Math.round(gap)) + 'px');
     });
   }
 
