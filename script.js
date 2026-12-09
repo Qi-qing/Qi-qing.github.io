@@ -449,6 +449,40 @@
     }
   }
 
+  /* ---------- 彩蛋：1 秒内连点空白处 → 卡片坍缩 ---------- */
+  const collapseCards = Array.from(document.querySelectorAll(
+    '.project-card, .skill-category, .info-card, .stat, .timeline-item, .code-card, .contact-card'
+  ));
+  collapseCards.forEach(function (el, i) { el.style.setProperty('--collapse-i', String(i)); });
+
+  let clickBurst = [];
+  let collapseBusy = false;
+  function isInteractive(el) {
+    return !!(el.closest && el.closest(
+      'a, button, input, textarea, select, label, [role="button"], .project-card, .skill-category, .info-card, .guide-card, .section-rail, .navbar, .now-viewing, .back-to-top'
+    ));
+  }
+  function triggerCollapse() {
+    if (collapseBusy || reduceMotion) return;
+    collapseBusy = true;
+    document.body.classList.add('collapse-mode');
+    setTimeout(function () {
+      document.body.classList.remove('collapse-mode');
+      document.body.classList.add('collapse-recover');
+      setTimeout(function () {
+        document.body.classList.remove('collapse-recover');
+        collapseBusy = false;
+      }, 1100);
+    }, 620);
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || collapseBusy || isInteractive(e.target)) return;
+    const now = performance.now();
+    clickBurst = clickBurst.filter(function (t) { return now - t < 1000; });
+    clickBurst.push(now);
+    if (clickBurst.length >= 5) { clickBurst = []; triggerCollapse(); }
+  });
+
   /* ---------- 按钮点击涟漪 ---------- */
   document.querySelectorAll('.btn, .icon-btn, .lang-toggle, .back-top').forEach(function (btn) {
     btn.addEventListener('click', function (e) {

@@ -451,8 +451,8 @@ svg { display: block; }
 
 /* ---------- 自定义光标贴图 ---------- */
 @media (hover: hover) and (pointer: fine) {
-  body { cursor: url('assets/cursor-default.svg') 14 14, auto; }
-  a, button, [role="button"], .rail-dot { cursor: url('assets/cursor-hover.svg') 22 22, pointer; }
+  body { cursor: url('assets/cursor-default.svg') 3 2, auto; }
+  a, button, [role="button"], .rail-dot { cursor: url('assets/cursor-hover.svg') 4 3, pointer; }
 }
 
 /* ---------- 入场幕布 ---------- */
@@ -532,6 +532,43 @@ svg { display: block; }
   animation: sectionSweep 0.85s var(--ease);
 }
 @keyframes sectionSweep { from { background-position: 150% 0; } to { background-position: -80% 0; } }
+
+/* ---------- 彩蛋：连点空白触发卡片坍缩 ---------- */
+body.collapse-mode .project-card,
+body.collapse-mode .skill-category,
+body.collapse-mode .info-card,
+body.collapse-mode .stat,
+body.collapse-mode .timeline-item,
+body.collapse-mode .code-card,
+body.collapse-mode .contact-card {
+  animation: cardCollapse 0.32s var(--ease) both;
+  animation-delay: calc(var(--collapse-i, 0) * 45ms);
+}
+@keyframes cardCollapse {
+  0% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0.02); opacity: 0; }
+}
+body.collapse-mode .project-card { transform-origin: top center; }
+body.collapse-mode .code-card { transform-origin: center center; }
+body.collapse-mode .info-card,
+body.collapse-mode .skill-category,
+body.collapse-mode .stat,
+body.collapse-mode .timeline-item,
+body.collapse-mode .contact-card { transform-origin: center center; }
+body.collapse-recover .project-card,
+body.collapse-recover .skill-category,
+body.collapse-recover .info-card,
+body.collapse-recover .stat,
+body.collapse-recover .timeline-item,
+body.collapse-recover .code-card,
+body.collapse-recover .contact-card {
+  animation: cardRecover 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--collapse-i, 0) * 35ms);
+}
+@keyframes cardRecover {
+  0% { transform: scaleY(0.02); opacity: 0; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
 
 /* ---------- 主题 / 语言切换转场 ---------- */
 ::view-transition-old(root), ::view-transition-new(root) {
