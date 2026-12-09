@@ -6,8 +6,8 @@
       <stop offset="1" stop-color="#2563eb"/>
     </linearGradient>
   </defs>
-  <path d="M5 3 L35 21 L17 25 L5 40 Z" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linejoin="round" opacity="0.22"/>
-  <path d="M5 3 L35 21 L17 25 L5 40 Z" fill="none" stroke="#e0f2fe" stroke-width="2.2" stroke-linejoin="round" opacity="0.26"/>
-  <path d="M5 3 L35 21 L17 25 L5 40 Z" fill="url(#arrowBody)" stroke="#dbeafe" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M7.2 6 L7.2 21 L12 16.6 Z" fill="#ffffff" opacity="0.5"/>
+  <path d="M7.14 4.29 L33.29 19.97 Q35 21 33.05 21.43 L19.44 24.46 Q17 25 15.44 26.95 L6.56 38.05 Q5 40 5 37.5 L5 5.5 Q5 3 7.14 4.29 Z" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linejoin="round" opacity="0.22"/>
+  <path d="M7.14 4.29 L33.29 19.97 Q35 21 33.05 21.43 L19.44 24.46 Q17 25 15.44 26.95 L6.56 38.05 Q5 40 5 37.5 L5 5.5 Q5 3 7.14 4.29 Z" fill="none" stroke="#e0f2fe" stroke-width="2.2" stroke-linejoin="round" opacity="0.26"/>
+  <path d="M7.14 4.29 L33.29 19.97 Q35 21 33.05 21.43 L19.44 24.46 Q17 25 15.44 26.95 L6.56 38.05 Q5 40 5 37.5 L5 5.5 Q5 3 7.14 4.29 Z" fill="url(#arrowBody)" stroke="#dbeafe" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M8 7.5 L8 17 L11.5 14.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
 </svg>
