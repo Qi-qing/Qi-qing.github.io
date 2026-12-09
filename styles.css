@@ -440,6 +440,7 @@ svg { display: block; }
 .footer p { font-size: 0.82rem; color: var(--text-muted); }
 .back-top { font-size: 0.82rem; color: var(--text-muted); transition: color 0.2s; }
 .back-top:hover { color: var(--accent-1); }
+.footer-actions { display: flex; align-items: center; gap: 18px; }
 
 /* ---------- 滚动动画 ---------- */
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
@@ -447,6 +448,104 @@ svg { display: block; }
 .projects-grid .reveal:nth-child(2), .skills-grid .reveal:nth-child(2) { transition-delay: 0.1s; }
 .projects-grid .reveal:nth-child(3), .skills-grid .reveal:nth-child(3) { transition-delay: 0.2s; }
 .projects-grid .reveal:nth-child(4) { transition-delay: 0.3s; }
+
+/* ---------- 自定义光标贴图 ---------- */
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: url('assets/cursor-default.svg') 14 14, auto; }
+  a, button, [role="button"], .rail-dot { cursor: url('assets/cursor-hover.svg') 22 22, pointer; }
+}
+
+/* ---------- 入场幕布 ---------- */
+.page-intro {
+  position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+  background: var(--bg); text-align: center;
+  animation: introCurtain 0.65s var(--ease) 1.05s forwards;
+}
+.page-intro.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.page-intro-mark {
+  font-family: var(--mono); font-size: clamp(3rem, 11vw, 5.4rem);
+  font-weight: 800; letter-spacing: -3px; line-height: 1;
+  background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: introPop 0.7s var(--ease) both;
+}
+.page-intro-bar {
+  width: 190px; height: 2px; margin: 20px auto 14px; overflow: hidden;
+  background: var(--border); border-radius: 2px;
+}
+.page-intro-bar span {
+  display: block; height: 100%; width: 0;
+  background: var(--gradient); animation: introLoad 1s var(--ease) forwards;
+}
+.page-intro-text {
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--text-dim);
+}
+@keyframes introCurtain { to { opacity: 0; visibility: hidden; } }
+@keyframes introLoad { to { width: 100%; } }
+@keyframes introPop { from { opacity: 0; transform: translateY(12px) scale(0.92); } to { opacity: 1; transform: none; } }
+
+/* ---------- 首次交互引导卡 ---------- */
+.guide-card {
+  position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 24px);
+  width: min(540px, calc(100% - 40px)); z-index: 160;
+  padding: 18px 20px 16px; border-radius: 16px;
+  background: color-mix(in srgb, var(--surface-solid) 94%, transparent);
+  border: 1px solid var(--border-hover); box-shadow: var(--shadow);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0.4s;
+}
+.guide-card.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.guide-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.guide-title { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 700; }
+.guide-title::before { content: '✦'; color: var(--accent-2); font-size: 1rem; }
+.guide-close {
+  border: 0; background: transparent; color: var(--text-muted);
+  font-size: 1.3rem; line-height: 1; padding: 0 4px;
+}
+.guide-close:hover { color: var(--text); }
+.guide-list { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.guide-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem; color: var(--text-muted); }
+.guide-num {
+  flex: none; font-family: var(--mono); font-size: 0.68rem; color: var(--accent-1);
+  background: rgba(139, 92, 246, 0.13); border-radius: 6px; padding: 2px 7px;
+}
+.guide-foot { display: flex; justify-content: flex-end; }
+.guide-ok {
+  border: 0; border-radius: 9px; padding: 8px 20px; font-weight: 600; font-size: 0.85rem;
+  color: #fff; background: var(--gradient); cursor: pointer;
+  transition: transform 0.2s var(--ease), filter 0.2s var(--ease);
+}
+.guide-ok:hover { transform: translateY(-2px); filter: brightness(1.12); }
+.guide-replay {
+  border: 0; background: transparent; color: var(--text-muted);
+  font-size: 0.8rem; padding: 0 8px;
+}
+.guide-replay:hover { color: var(--accent-1); }
+
+/* ---------- 章节跳转扫光 ---------- */
+.section-flash { position: relative; }
+.section-flash::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 25%, rgba(139, 92, 246, 0.16) 50%, transparent 75%);
+  background-size: 250% 100%; background-position: 150% 0;
+  animation: sectionSweep 0.85s var(--ease);
+}
+@keyframes sectionSweep { from { background-position: 150% 0; } to { background-position: -80% 0; } }
+
+/* ---------- 主题 / 语言切换转场 ---------- */
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 0.45s; animation-timing-function: var(--ease);
+}
+::view-transition-old(root) { animation-name: vtFadeOut; }
+::view-transition-new(root) { animation-name: vtFadeIn; }
+html.theme-switching::view-transition-new(root) { animation-name: vtReveal; }
+@keyframes vtFadeOut { to { opacity: 0; filter: blur(6px); } }
+@keyframes vtFadeIn { from { opacity: 0; filter: blur(6px); } }
+@keyframes vtReveal {
+  from { clip-path: circle(0% at calc(100% - 58px) 36px); }
+  to { clip-path: circle(150% at calc(100% - 58px) 36px); }
+}
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 900px) {
@@ -486,6 +585,8 @@ svg { display: block; }
   .contact-card { padding: 60px 20px; }
   .now-viewing { left: 18px; bottom: 20px; }
   .back-to-top { right: 18px; bottom: 20px; }
+  .guide-card { bottom: 16px; padding: 16px; }
+  .guide-item { font-size: 0.78rem; }
   .timeline { padding-left: 30px; }
   .timeline-dot { left: -25px; }
   .project-body { padding: 22px; }

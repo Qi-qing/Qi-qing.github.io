@@ -13,6 +13,15 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- 入场幕布 -->
+  <div class="page-intro" id="pageIntro" aria-hidden="true">
+    <div>
+      <div class="page-intro-mark">Z.</div>
+      <div class="page-intro-bar"><span></span></div>
+      <div class="page-intro-text" data-zh="正在加载 · 请稍候" data-en="Loading · Just a moment">正在加载 · 请稍候</div>
+    </div>
+  </div>
+
   <!-- 背景装饰 -->
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
@@ -375,9 +384,26 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p data-zh="© 2026 项梓敖. 用热爱与代码构建." data-en="© 2026 Ziao Xiang. Built with passion and code.">© 2026 项梓敖. 用热爱与代码构建.</p>
-      <a href="#home" class="back-top" data-zh="回到顶部 ↑" data-en="Back to Top ↑">回到顶部 ↑</a>
+      <div class="footer-actions">
+        <button class="guide-replay" id="guideReplay" data-zh="✦ 查看交互指南" data-en="✦ Show Guide">✦ 查看交互指南</button>
+        <a href="#home" class="back-top" data-zh="回到顶部 ↑" data-en="Back to Top ↑">回到顶部 ↑</a>
+      </div>
     </div>
   </footer>
+
+  <!-- 首次交互引导 -->
+  <aside class="guide-card" id="guideCard" aria-label="交互指南 / Quick Guide">
+    <div class="guide-head">
+      <span class="guide-title" data-zh="试试这些交互" data-en="Try These Interactions">试试这些交互</span>
+      <button class="guide-close" id="guideClose" aria-label="Close guide">×</button>
+    </div>
+    <ul class="guide-list">
+      <li class="guide-item"><span class="guide-num">01</span><span data-zh="点右上角 EN / 中，一键切换中英文" data-en="Click EN / 中 in the top-right to switch languages">点右上角 EN / 中，一键切换中英文</span></li>
+      <li class="guide-item"><span class="guide-num">02</span><span data-zh="点太阳图标，切换明暗主题" data-en="Click the sun icon to switch light and dark themes">点太阳图标，切换明暗主题</span></li>
+      <li class="guide-item"><span class="guide-num">03</span><span data-zh="鼠标悬停项目卡片，有 3D 倾斜效果" data-en="Hover a project card for a 3D tilt effect">鼠标悬停项目卡片，有 3D 倾斜效果</span></li>
+    </ul>
+    <div class="guide-foot"><button class="guide-ok" id="guideOk" data-zh="知道了" data-en="Got it">知道了</button></div>
+  </aside>
 
   <script src="script.js"></script>
 </body>

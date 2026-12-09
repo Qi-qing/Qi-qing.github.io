@@ -14,9 +14,11 @@
 
   themeToggle.addEventListener('click', function () {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('site-theme', next);
-    if (window.particleTheme) window.particleTheme(next);
+    withTransition(function () {
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('site-theme', next);
+      if (window.particleTheme) window.particleTheme(next);
+    }, true);
   });
 
   /* ---------- 粒子背景 + 鼠标光晕 ---------- */
@@ -169,7 +171,9 @@
   }
 
   langToggle.addEventListener('click', function () {
-    applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+    withTransition(function () {
+      applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+    });
   });
 
   /* ---------- 打字机效果 ---------- */
@@ -291,13 +295,17 @@
     dot.addEventListener('click', function () {
       const id = dot.getAttribute('href').slice(1);
       const target = document.getElementById(id);
-      if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (target) {
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        flashSection(target);
+      }
     });
   });
 
   if (backToTop) {
     backToTop.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      flashSection(document.getElementById('home'));
     });
   }
 
@@ -383,6 +391,62 @@
         tick();
       });
     });
+  }
+
+  /* ---------- 首次交互引导 ---------- */
+  const guideCard = document.getElementById('guideCard');
+  const guideClose = document.getElementById('guideClose');
+  const guideOk = document.getElementById('guideOk');
+  const guideReplay = document.getElementById('guideReplay');
+  const GUIDE_KEY = 'site-guide-seen';
+
+  function showGuide() { if (guideCard) guideCard.classList.add('show'); }
+  function hideGuide(markSeen) {
+    if (guideCard) guideCard.classList.remove('show');
+    if (markSeen) localStorage.setItem(GUIDE_KEY, '1');
+  }
+  if (guideCard && localStorage.getItem(GUIDE_KEY) !== '1') {
+    setTimeout(showGuide, 1900);
+  }
+  if (guideOk) guideOk.addEventListener('click', function () { hideGuide(true); });
+  if (guideClose) guideClose.addEventListener('click', function () { hideGuide(true); });
+  if (guideReplay) guideReplay.addEventListener('click', showGuide);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && guideCard && guideCard.classList.contains('show')) hideGuide(true);
+  });
+
+  /* ---------- 入场幕布收尾 ---------- */
+  const pageIntro = document.getElementById('pageIntro');
+  if (pageIntro) {
+    window.addEventListener('load', function () {
+      setTimeout(function () { pageIntro.classList.add('done'); }, 1500);
+    });
+    setTimeout(function () { pageIntro.classList.add('done'); }, 2600);
+  }
+
+  /* ---------- 章节跳转扫光 ---------- */
+  function flashSection(target) {
+    if (!target || reduceMotion) return;
+    target.classList.remove('section-flash');
+    void target.offsetWidth;
+    target.classList.add('section-flash');
+    setTimeout(function () { target.classList.remove('section-flash'); }, 900);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      const id = link.getAttribute('href').slice(1);
+      flashSection(document.getElementById(id));
+    });
+  });
+
+  /* ---------- 主题 / 语言切换转场（View Transitions） ---------- */
+  function withTransition(mutator, theme) {
+    if (!document.startViewTransition || reduceMotion) { mutator(); return; }
+    if (theme) root.classList.add('theme-switching');
+    const transition = document.startViewTransition(function () { mutator(); });
+    if (theme) {
+      transition.finished.finally(function () { root.classList.remove('theme-switching'); });
+    }
   }
 
   /* ---------- 按钮点击涟漪 ---------- */
