@@ -533,7 +533,7 @@ svg { display: block; }
 }
 @keyframes sectionSweep { from { background-position: 150% 0; } to { background-position: -80% 0; } }
 
-/* ---------- 彩蛋：连点非交互处，卡片像拔掉钉子一样从原位掉落 ---------- */
+/* ---------- 彩蛋：连点非交互处，卡片拔钉 → 撞底回弹 → 掉出 → 浮现 ---------- */
 body.collapse-mode .project-card,
 body.collapse-mode .skill-category,
 body.collapse-mode .info-card,
@@ -541,14 +541,34 @@ body.collapse-mode .stat,
 body.collapse-mode .timeline-item,
 body.collapse-mode .code-card,
 body.collapse-mode .contact-card {
-  animation: cardUnpin 1.05s cubic-bezier(0.55, 0, 0.9, 0.45) both;
-  animation-delay: calc(var(--collapse-i, 0) * 34ms);
+  animation: cardUnpin 1.45s linear both;
+  animation-delay: calc(var(--collapse-i, 0) * 28ms);
   transform-origin: center center;
 }
 @keyframes cardUnpin {
-  0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
-  7%   { transform: translate3d(0, -5px, 0) rotate(-0.9deg); opacity: 1; }
-  100% { transform: translate3d(var(--fall-x, 0px), 115vh, 0) rotate(var(--fall-r, 10deg)); opacity: 0; }
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1;
+    animation-timing-function: cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  5% {
+    transform: translate3d(0, -7px, 0) rotate(-1deg); opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.92, 0.5);
+  }
+  38% {
+    transform: translate3d(var(--fall-x, 0px), var(--hit-y, 140px), 0) rotate(calc(var(--fall-r, 10deg) * 0.35)); opacity: 1;
+    animation-timing-function: cubic-bezier(0.2, 0.75, 0.35, 1);
+  }
+  49% {
+    transform: translate3d(calc(var(--fall-x, 0px) * -0.35), calc(var(--hit-y, 140px) - 58px), 0) rotate(calc(var(--fall-r, 10deg) * -0.22)); opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  64% {
+    transform: translate3d(var(--fall-x, 0px), calc(var(--hit-y, 140px) + 26px), 0) rotate(calc(var(--fall-r, 10deg) * 0.55)); opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.92, 0.5);
+  }
+  100% {
+    transform: translate3d(var(--fall-x, 0px), 115vh, 0) rotate(var(--fall-r, 10deg)); opacity: 0;
+  }
 }
 body.collapse-recover .project-card,
 body.collapse-recover .skill-category,
@@ -557,12 +577,12 @@ body.collapse-recover .stat,
 body.collapse-recover .timeline-item,
 body.collapse-recover .code-card,
 body.collapse-recover .contact-card {
-  animation: cardRehang 0.6s cubic-bezier(0.34, 1.35, 0.64, 1) both;
-  animation-delay: calc(var(--collapse-i, 0) * 22ms);
+  animation: cardRehang 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--collapse-i, 0) * 20ms);
 }
 @keyframes cardRehang {
-  0%   { transform: translate3d(0, -45px, 0) rotate(-3deg); opacity: 0; }
-  100% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+  0%   { transform: translate3d(0, 42px, 0) scale(0.94); opacity: 0; filter: blur(7px); }
+  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; filter: blur(0); }
 }
 
 /* ---------- 主题 / 语言切换转场 ---------- */

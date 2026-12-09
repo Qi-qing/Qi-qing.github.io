@@ -449,7 +449,7 @@
     }
   }
 
-  /* ---------- 彩蛋：1 秒内连点空白处 → 卡片坍缩 ---------- */
+  /* ---------- 彩蛋：2 秒内连点 3 次非交互处 → 卡片撞底回弹后掉出 ---------- */
   const collapseCards = Array.from(document.querySelectorAll(
     '.project-card, .skill-category, .info-card, .stat, .timeline-item, .code-card, .contact-card'
   ));
@@ -458,6 +458,15 @@
     el.style.setProperty('--fall-x', ((i % 3) - 1) * 26 + 'px');
     el.style.setProperty('--fall-r', ((i % 2) ? 1 : -1) * (8 + (i % 4) * 4) + 'deg');
   });
+  function measureHitY() {
+    collapseCards.forEach(function (el) {
+      const group = el.closest('.projects-grid, .skills-grid, .stats, .about-grid, .timeline') ||
+                    el.closest('section') || el.parentElement;
+      if (!group) return;
+      const gap = group.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom - 10;
+      el.style.setProperty('--hit-y', Math.max(46, Math.min(260, Math.round(gap))) + 'px');
+    });
+  }
 
   let clickBurst = [];
   let collapseBusy = false;
@@ -469,6 +478,7 @@
   function triggerCollapse() {
     if (collapseBusy || reduceMotion) return;
     collapseBusy = true;
+    measureHitY();
     document.body.classList.add('collapse-mode');
     setTimeout(function () {
       document.body.classList.remove('collapse-mode');
@@ -476,15 +486,15 @@
       setTimeout(function () {
         document.body.classList.remove('collapse-recover');
         collapseBusy = false;
-      }, 1050);
-    }, 1650);
+      }, 1250);
+    }, 2200);
   }
   document.addEventListener('pointerdown', function (e) {
     if (e.button !== 0 || collapseBusy || isInteractive(e.target)) return;
     const now = performance.now();
-    clickBurst = clickBurst.filter(function (t) { return now - t < 1000; });
+    clickBurst = clickBurst.filter(function (t) { return now - t < 2000; });
     clickBurst.push(now);
-    if (clickBurst.length >= 5) { clickBurst = []; triggerCollapse(); }
+    if (clickBurst.length >= 3) { clickBurst = []; triggerCollapse(); }
   });
 
   /* ---------- 按钮点击涟漪 ---------- */
